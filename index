@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- META BÁSICOS -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>La Promesa Peruana (LPP) — Sitio oficial</title>
+  <meta name="description" content="La Promesa Peruana (LPP) es una organización juvenil y de voluntariado reconocida por SENAJU. Con menos floro y más acción.">
+  <meta name="theme-color" content="#0C1A39">
+
+  <!-- OPEN GRAPH / TWITTER -->
+  <meta property="og:title" content="La Promesa Peruana (LPP) — Sitio oficial">
+  <meta property="og:description" content="Organización Juvenil y de Voluntariado reconocida por SENAJU. Con menos floro y más acción.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lapromesaperuana.github.io/lapromesaperuana/">
+  <meta name="twitter:card" content="summary">
+
+  <!-- FAVICON (opcional) -->
+  <!-- <link rel="icon" href="/favicon.ico"> -->
+
+  <!-- ESTILOS -->
+  <style>
+    /* ====== Reset razonable + variables ====== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    :root{
+      --azul:#0C1A39;
+      --azul-70:#1a2547;
+      --azul-20:#D9DEE9;
+      --text:#0b0e1a;
+      --muted:#6B7280;
+      --bg:#ffffff;
+      --bg-alt:#F7F9FC;
+      --accent:#1F5EFF;
+      --radius:18px;
+      --shadow:0 10px 24px rgba(12,26,57,.12);
+      --maxw:1100px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0c0f19;
+        --bg-alt:#0f1220;
+        --text:#E5E7EB;
+        --muted:#A6ADBB;
+        --azul-20:#2a3558;
+        --shadow:0 10px 24px rgba(0,0,0,.35);
+      }
+    }
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* ====== Accesibilidad ====== */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:16px;top:16px;width:auto;height:auto;background:#fff;color:#000;padding:10px;border-radius:10px;z-index:1000}
+
+    /* ====== Topbar ====== */
+    header{background:var(--azul);color:#fff;position:sticky;top:0;z-index:50}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .badge{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--azul),var(--azul-70));display:grid;place-items:center;font-size:.8rem}
+    nav a{color:#e9efff;padding:8px 12px;border-radius:10px;display:inline-block}
+    nav a:hover{background:rgba(255,255,255,.1)}
+    /* Menú responsive sin JS usando <details> */
+    .menu{display:none}
+    .menu details{position:relative}
+    .menu summary{list-style:none;cursor:pointer;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:10px}
+    .menu ul{position:absolute;right:0;margin:8px 0 0 0;padding:8px;background:var(--azul-70);border-radius:12px;box-shadow:var(--shadow);list-style:none}
+    .menu li{margin:0}
+    .menu a{display:block}
+    @media (max-width:860px){
+      nav{display:none}
+      .menu{display:block}
+    }
+
+    /* ====== Hero ====== */
+    .hero{background:linear-gradient(180deg,var(--bg-alt) 0%,var(--bg) 100%);border-bottom:1px solid #e8ecf6}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0}
+    .kicker{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.75rem}
+    h1{margin:.35rem 0 1rem 0;line-height:1.08;font-size:clamp(1.8rem,2.5vw,2.6rem)}
+    .lead{font-size:1.06rem;max-width:64ch}
+    .hero-card{background:var(--bg);border:1px solid #e8ecf6;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .chip{display:inline-block;background:var(--azul-20);color:#10224c;font-weight:800;font-size:.72rem;padding:6px 10px;border-radius:999px}
+    .list{list-style:none;margin:12px 0 0 0;padding:0;display:grid;gap:10px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e8ecf6;border-radius:12px}
+    .row-left{display:flex;align-items:center;gap:10px}
+    .badge-line{font-size:.75rem;font-weight:800;padding:6px 10px;border-radius:999px;border:1px dashed var(--azul-20);color:#10224c}
+
+    /* ====== Secciones ====== */
+    section{padding:28px 0}
+    .title{font-size:1.35rem;margin:0 0 12px 0;font-weight:900;color:var(--azul)}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--bg);border:1px solid #e8ecf6;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 14px;font-weight:700;border:1px solid #d0d7ea;background:#fff;color:#10224c}
+    .btn.primary{background:#1F5EFF;color:#fff;border-color:transparent}
+    .btn:hover{filter:brightness(.98)}
+
+    /* ====== Junta (destacado) ====== */
+    .junta{background:linear-gradient(180deg,var(--azul) 0%,var(--azul-70) 100%);color:#fff;border-radius:22px;padding:22px}
+    .junta h2{margin:0 0 8px 0}
+    .junta-sub{opacity:.9;margin:0 0 12px 0}
+    .j-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .member{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);padding:12px;border-radius:14px}
+    .role{font-weight:900}
+    .name{font-weight:800}
+    .mini{font-size:.92rem;opacity:.9}
+    .pill{display:inline-block;margin-top:8px;font-size:.7rem;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+    .member a{color:#b9d0ff}
+
+    /* ====== Footer ====== */
+    footer{background:var(--azul);color:#dbe4ff;margin-top:24px}
+    footer .inner{padding:22px 0}
+    .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .legal{font-size:.9rem;opacity:.95}
+    @media (max-width:980px){
+      .hero .wrap{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .j-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .grid-3{grid-template-columns:1fr}
+      .foot-grid{grid-template-columns:1fr}
+    }
+  </style>
+
+  <!-- Datos estructurados (Organization) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "La Promesa Peruana (LPP)",
+    "alternateName": "LPP",
+    "description": "Organización Juvenil y de Voluntariado reconocida por SENAJU.",
+    "url": "https://lapromesaperuana.github.io/lapromesaperuana/",
+    "email": "lapromesaprocerina@gmail.com",
+    "sameAs": [
+      "https://www.instagram.com/la_promesa_peruana"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Santiago de Surco",
+      "addressRegion": "Lima",
+      "addressCountry": "PE"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container top">
+      <div class="brand" aria-label="La Promesa Peruana">
+        <span class="badge" aria-hidden="true">LPP</span>
+        <span style="font-weight:900">La Promesa Peruana</span>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <a href="#nosotros">Conócenos</a>
+        <a href="#areas">Áreas</a>
+        <a href="#junta">Junta</a>
+        <a href="#resoluciones">Resoluciones</a>
+        <a href="#documentos">Documentos</a>
+        <a href="#unete">Únete</a>
+      </nav>
+
+      <!-- Menú móvil -->
+      <div class="menu" aria-label="Menú móvil">
+        <details>
+          <summary>Menú</summary>
+          <ul>
+            <li><a href="#nosotros">Conócenos</a></li>
+            <li><a href="#areas">Áreas</a></li>
+            <li><a href="#junta">Junta</a></li>
+            <li><a href="#resoluciones">Resoluciones</a></li>
+            <li><a href="#documentos">Documentos</a></li>
+            <li><a href="#unete">Únete</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+    <div class="container wrap">
+      <div>
+        <p class="kicker">Organización Juvenil y de Voluntariado</p>
+        <h1 id="titulo-hero">Con menos floro y más acción.</h1>
+        <p class="lead">
+          La Promesa Peruana (LPP) promueve liderazgo ético, formación cívica y acción comunitaria de la juventud peruana.
+          Reconocida por SENAJU con la <strong>Constancia N.º 00194-2024-MINEDU/DM-SENAJU</strong>.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn primary" href="#junta">Ver Junta Directiva</a>
+          <a class="btn" href="#resoluciones">Ver Resoluciones</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-labelledby="datos-oficiales">
+        <span class="chip" id="datos-oficiales">Datos oficiales</span>
+        <ul class="list" aria-label="Ficha institucional">
+          <li class="row">
+            <div class="row-left"><span class="badge-line">Reconocimiento</span><span>SENAJU – RENOJ</span></div>
+            <span class="muted">2024</span>
+          </li>
+          <li class="row">
+            <div class="row-left"><span class="badge-line">Sede</span><span>Santiago de Surco, Lima</span></div>
+            <span class="muted">Perú</span>
+          </li>
+          <li class="row">
+            <div class="row-left"><span class="badge-line">Idiomas</span><span>Español · Inglés</span></div>
+            <span class="muted">Oficiales</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main id="contenido">
+    <!-- NOSOTROS -->
+    <section id="nosotros" aria-labelledby="t-nosotros">
+      <div class="container">
+        <h2 class="title" id="t-nosotros">Misión y visión</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3 style="margin-top:0">Misión</h3>
+            <p>Formar líderes jóvenes comprometidos con el desarrollo ético, democrático y solidario del Perú, fomentando su participación consciente en la sociedad.</p>
+          </article>
+          <article class="card">
+            <h3 style="margin-top:0">Visión</h3>
+            <p>Ser referente nacional en liderazgo juvenil, formación cívica y acción social, articulando educación, voluntariado y comunicación responsable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREAS -->
+    <section id="areas" aria-labelledby="t-areas">
+      <div class="container">
+        <h2 class="title" id="t-areas">Áreas institucionales</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin-top:0">LPP Organización Juvenil</h3>
+            <p class="muted">Formación cívica, liderazgo, ciudadanía y proyectos juveniles.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">LPP Voluntariado</h3>
+            <p class="muted">Acción comunitaria y ambiental con enfoque en impacto local.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">LPP MUN</h3>
+            <p class="muted">Delegación para Modelos de la ONU y otros formatos de debate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUNTA DIRECTIVA DESTACADA -->
+    <section id="junta" aria-labelledby="t-junta">
+      <div class="container">
+        <div class="junta">
+          <h2 id="t-junta">Junta Directiva</h2>
+          <p class="junta-sub">Órgano ejecutivo y de gestión de LPP. Miembros ad honórem.</p>
+
+          <div class="j-grid" style="margin-bottom:12px">
+            <article class="member">
+              <div class="role">Presidente</div>
+              <div class="name"><a href="#bio-presidente">Renato Sebastián Valera Luna</a></div>
+              <div class="mini">Representación legal, dirección política y estratégica.</div>
+              <span class="pill">Máxima autoridad</span>
+            </article>
+
+            <article class="member">
+              <div class="role">Vicepresidente · LPP Organización Juvenil</div>
+              <div class="name"><a href="#bio-vpoj">Ariana Roxana Flores León</a></div>
+              <div class="mini">Dirección del área juvenil y programas de formación.</div>
+              <span class="pill">Alta Dirección</span>
+            </article>
+
+            <article class="member">
+              <div class="role">Vicepresidente · LPP Voluntariado</div>
+              <div class="name"><a href="#bio-vpvol">Valeria Angelina Arce Llauri</a></div>
+              <div class="mini">Dirección del voluntariado y de LPP MUN.</div>
+              <span class="pill">Alta Dirección</span>
+            </article>
+          </div>
+
+          <div class="j-grid">
+            <article class="member">
+              <div class="role">Secretario General</div>
+              <div class="name"><a href="#bio-sg">Johan Mariano Vásquez Arana</a></div>
+              <div class="mini">Gestión administrativa, documental y logística.</div>
+              <span class="pill">Alta Dirección</span>
+            </article>
+
+            <article class="member">
+              <div class="role">Jefe del Consejo de Ética</div>
+              <div class="name"><a href="#bio-etica">Ioan Alexander Valenzuela Vásquez</a></div>
+              <div class="mini">Primera instancia disciplinaria y conducta institucional.</div>
+              <span class="pill">Órgano autónomo</span>
+            </article>
+
+            <article class="member">
+              <div class="role">Miembros No Permanentes</div>
+              <div class="mini">Designados/eligidos según Reglamento. Lideran proyectos, comités y representación.</div>
+              <span class="pill">Mandato anual</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOLUCIONES -->
+    <section id="resoluciones" aria-labelledby="t-res">
+      <div class="container">
+        <h2 class="title" id="t-res">Resoluciones recientes</h2>
+        <ul class="list" role="list">
+          <li class="row">
+            <div class="row-left">
+              <span class="badge-line">RS 040-2025-LPP-JD</span>
+              <strong>Aprueba el Estatuto de LPP</strong>
+            </div>
+            <a href="docs/Estatuto.pdf">Ver PDF</a>
+          </li>
+          <li class="row">
+            <div class="row-left">
+              <span class="badge-line">RS 041-2025-LPP-JD</span>
+              <strong>Aprueba el Reglamento General</strong>
+            </div>
+            <a href="docs/ReglamentoGeneral.pdf">Ver PDF</a>
+          </li>
+          <li class="row">
+            <div class="row-left">
+              <span class="badge-line">RP 007-2025-JD-LPP</span>
+              <strong>Autoriza emisión de certificados de participación</strong>
+            </div>
+            <a href="docs/ResolucionCertificados.pdf">Ver PDF</a>
+          </li>
+        </ul>
+        <div style="margin-top:12px">
+          <a class="btn" href="resoluciones/">Ver todas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTOS -->
+    <section id="documentos" aria-labelledby="t-docs">
+      <div class="container">
+        <h2 class="title" id="t-docs">Documentos oficiales</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin-top:0">Estatuto</h3>
+            <p class="muted">Marco normativo fundamental de LPP.</p>
+            <a class="btn" href="docs/Estatuto.pdf">Abrir PDF</a>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Reglamento General</h3>
+            <p class="muted">Estructura, procedimientos y régimen disciplinario.</p>
+            <a class="btn" href="docs/ReglamentoGeneral.pdf">Abrir PDF</a>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Reconocimiento SENAJU</h3>
+            <p class="muted">Constancia N.º 00194-2024-MINEDU/DM-SENAJU.</p>
+            <a class="btn" href="docs/ConstanciaSENAJU.pdf">Ver constancia</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÚNETE -->
+    <section id="unete" aria-labelledby="t-unete">
+      <div class="container">
+        <h2 class="title" id="t-unete">Únete a LPP</h2>
+        <div class="card">
+          <p style="margin:0 0 12px 0">Postula como miembro ordinario y participa en programas, voluntariados y delegaciones.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="https://forms.gle/">Completar solicitud</a>
+            <a class="btn" href="docs/Requisitos.pdf">Ver requisitos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo" id="contacto">
+    <div class="container inner">
+      <div class="foot-grid">
+        <div>
+          <div class="brand" style="display:flex;align-items:center;gap:12px;color:#fff;font-weight:900">
+            <span class="badge" aria-hidden="true">LPP</span>
+            <span>La Promesa Peruana</span>
+          </div>
+          <p class="legal">Organización Juvenil y de Voluntariado · Idiomas oficiales: Español e Inglés</p>
+          <p class="legal">Sede: Santiago de Surco, Lima – Perú</p>
+        </div>
+        <div>
+          <p class="legal">Contacto: <a style="color:#b9d0ff" href="mailto:lapromesaprocerina@gmail.com">lapromesaprocerina@gmail.com</a></p>
+          <p class="legal">Instagram: <a style="color:#b9d0ff" href="https://www.instagram.com/la_promesa_peruana" target="_blank" rel="noopener">@la_promesa_peruana</a></p>
+          <p class="legal">Documentos: <a style="color:#b9d0ff" href="docs/Estatuto.pdf">Estatuto</a> · <a style="color:#b9d0ff" href="docs/ReglamentoGeneral.pdf">Reglamento General</a></p>
+        </div>
+      </div>
+      <div class="legal">© <span id="y"></span> La Promesa Peruana · “Con menos floro y más acción.”</div>
+    </div>
+    <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  </footer>
+</body>
+</html>
